@@ -2,7 +2,7 @@
 
 **Live story:** https://abhiscience.github.io/adnoc-car-care-growth-story/
 
-**PDF:** [ADNOC_Car_Care_Growth_Story_Abhinav_Sharma.pdf](ADNOC_Car_Care_Growth_Story_Abhinav_Sharma.pdf). 13 A4 pages; every button and screenshot links to the live model. Rebuild with `python3 make_pdf.py`.
+**PDF:** [ADNOC_Car_Care_Growth_Story_Abhinav_Sharma.pdf](ADNOC_Car_Care_Growth_Story_Abhinav_Sharma.pdf). 11-page A4 report with contents, chapter headings and key findings; every "Open the model" button and screenshot links to the live model. Rebuild with `python3 make_pdf.py`.
 
 A capstone that ties my car-care projects into one problem-to-solution story. ADNOC Distribution's UAE non-fuel transactions slowed from +9.3% in 2025 to +1.9% in the first nine months of 2026, while its 2030 strategy needs roughly 10% a year. Each chapter answers one question and links to the working model behind it.
 
