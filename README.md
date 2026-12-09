@@ -15,7 +15,7 @@ A capstone that ties my car-care projects into one problem-to-solution story. AD
 
 **The answer, in order:**
 1. Win back store conversion.
-2. Make today's 184 lube bays faster with Kaizen (27.6 to 20 minutes a job, about AED 56m gross profit a year).
+2. Make today's 184 lube bays faster with Kaizen (27.6 to 20 minutes a job, about AED 57m gross profit a year).
 3. Retrofit before building.
 4. Grow Saudi car care through partner or leased sites, not owned new-builds.
 5. Hold new-builds in Egypt, and design new sites around the wash tunnel.
