@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Restarting non-fuel growth with car care | Abhinav Sharma</title>
+<meta name="description" content="An outside-in capstone on ADNOC Distribution's car care: the problem, the evidence and the answer, with each chapter linked to the working model behind it.">
+<style>
+:root{
+  --ink:#16201f; --ink2:#4b5654; --mute:#7a8583; --rule:#e2e6e4; --bg:#ffffff; --band:#f5f7f6;
+  --teal:#0f6b62; --teal2:#e3f1ee; --claret:#a3263b; --claret2:#fbe9ec; --amber:#b7791f; --amber2:#fdf3e2;
+  --serif: Georgia, "Times New Roman", serif;
+  --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:var(--sans);color:var(--ink);background:var(--bg);line-height:1.6;font-size:17px}
+a{color:var(--teal)}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+nav.top{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.95);backdrop-filter:blur(6px);border-bottom:1px solid var(--rule)}
+nav.top .wrap{display:flex;gap:18px;align-items:center;overflow-x:auto;white-space:nowrap;padding-top:10px;padding-bottom:10px;font-size:14px}
+nav.top a{color:var(--ink2);text-decoration:none}
+nav.top a:hover{color:var(--teal)}
+nav.top b{color:var(--ink);margin-right:6px}
+header.hero{padding:72px 0 48px;border-bottom:1px solid var(--rule)}
+.eyebrow{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--teal);font-weight:600}
+h1{font-family:var(--serif);font-weight:normal;font-size:clamp(32px,5vw,52px);line-height:1.12;margin:12px 0 18px;max-width:900px}
+h2{font-family:var(--serif);font-weight:normal;font-size:clamp(26px,3.4vw,36px);line-height:1.2;margin:0 0 14px}
+h3{font-size:18px;margin:26px 0 8px}
+.lede{font-size:20px;color:var(--ink2);max-width:780px}
+.by{margin-top:22px;font-size:14px;color:var(--mute)}
+section{scroll-margin-top:48px;padding:64px 0;border-bottom:1px solid var(--rule)}
+section.band{background:var(--band)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin:28px 0 8px}
+.kpi{background:var(--bg);border:1px solid var(--rule);border-radius:10px;padding:16px 18px}
+.kpi .v{font-family:var(--serif);font-size:34px;line-height:1.1}
+.kpi .l{font-size:14px;color:var(--ink2);margin-top:6px}
+.kpi.bad .v{color:var(--claret)} .kpi.good .v{color:var(--teal)}
+.q{font-family:var(--serif);font-size:clamp(22px,2.6vw,28px);line-height:1.35;border-left:4px solid var(--teal);padding:6px 0 6px 20px;margin:28px 0;max-width:860px}
+.chain{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin:28px 0 6px}
+.chain a{display:block;text-decoration:none;color:var(--ink);background:var(--bg);border:1px solid var(--rule);border-radius:10px;padding:14px;position:relative}
+.chain a:hover{border-color:var(--teal)}
+.chain .n{font-size:12px;color:var(--teal);font-weight:700;letter-spacing:.06em}
+.chain .t{font-weight:600;font-size:15px;line-height:1.3;margin-top:4px}
+.chain .p{font-size:13px;color:var(--mute);margin-top:6px}
+@media (max-width:860px){.chain{grid-template-columns:repeat(2,1fr)}}
+.chap{display:grid;grid-template-columns:1.05fr 1fr;gap:36px;align-items:start}
+.chap.flip{grid-template-columns:1fr 1.05fr}
+.chap.flip .txt{order:2}
+@media (max-width:860px){.chap,.chap.flip{grid-template-columns:1fr}.chap.flip .txt{order:0}}
+.num{font-size:13px;font-weight:700;color:var(--teal);letter-spacing:.08em;text-transform:uppercase}
+.shot{border:1px solid var(--rule);border-radius:10px;overflow:hidden;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+.shot img{display:block;width:100%;height:auto}
+.shot figcaption{font-size:13px;color:var(--mute);padding:8px 12px;border-top:1px solid var(--rule)}
+.found{background:var(--teal2);border-radius:10px;padding:14px 18px;margin:18px 0}
+.found b{color:var(--teal)}
+ul.tight{margin:8px 0 0 0;padding-left:20px} ul.tight li{margin:4px 0}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.btn{display:inline-block;padding:9px 16px;border-radius:999px;font-size:14px;font-weight:600;text-decoration:none;border:1px solid var(--teal)}
+.btn.p{background:var(--teal);color:#fff}
+.btn.s{background:#fff;color:var(--teal)}
+.moves{counter-reset:m;display:grid;gap:14px;margin-top:24px}
+.move{display:grid;grid-template-columns:56px 1fr auto;gap:16px;align-items:start;background:#fff;border:1px solid var(--rule);border-radius:10px;padding:16px 18px}
+.move:before{counter-increment:m;content:counter(m);font-family:var(--serif);font-size:34px;color:var(--teal);line-height:1}
+.move h3{margin:0 0 4px;font-size:17px}
+.move p{margin:0;color:var(--ink2);font-size:15px}
+.move .ev{font-size:13px;white-space:nowrap}
+@media (max-width:700px){.move{grid-template-columns:40px 1fr}.move .ev{grid-column:2}}
+table{border-collapse:collapse;width:100%;font-size:15px;margin-top:14px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-size:13px;color:var(--mute);font-weight:600;text-transform:uppercase;letter-spacing:.04em}
+td.n,th.n{text-align:right;white-space:nowrap}
+.tag{display:inline-block;font-size:12px;padding:1px 8px;border-radius:999px;border:1px solid;white-space:nowrap}
+.tag.v{color:var(--teal);border-color:var(--teal)} .tag.e{color:var(--amber);border-color:var(--amber)}
+.tablewrap{overflow-x:auto}
+.related{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px;margin-top:22px}
+.card{background:#fff;border:1px solid var(--rule);border-radius:10px;padding:18px}
+.card h3{margin:0 0 6px}
+.card p{margin:0;font-size:15px;color:var(--ink2)}
+.card .btns{margin-top:12px}
+footer{padding:40px 0 60px;font-size:14px;color:var(--mute)}
+.note{font-size:14px;color:var(--mute)}
+</style>
+</head>
+<body>
+
+<nav class="top" aria-label="Chapters"><div class="wrap">
+  <b>Car care growth story</b>
+  <a href="#problem">Problem</a><a href="#approach">Approach</a>
+  <a href="#c1">1 Demand</a><a href="#c2">2 Where & how</a><a href="#c3">3 Bays</a><a href="#c4">4 Site</a><a href="#c5">5 Does it add up</a><a href="#c6">6 Run it</a>
+  <a href="#answer">The answer</a><a href="#trust">Data</a><a href="#related">Related work</a>
+</div></nav>
+
+<header class="hero"><div class="wrap">
+  <div class="eyebrow">Capstone · outside-in strategy for a GCC fuel retailer</div>
+  <h1>From 1.9% to 10%: how car care can restart ADNOC Distribution's non-fuel growth</h1>
+  <p class="lede">One business problem, worked through in six steps. Each chapter tells part of the story and links to the working model behind it, so every number can be opened, tested and changed.</p>
+  <p class="by">Abhinav Sharma · MBA International Business, Curtin University Dubai · December 2026<br>Independent work built only on public information. Not ADNOC Distribution material.</p>
+</div></header>
+
+<section id="problem"><div class="wrap">
+  <div class="num">The problem</div>
+  <h2>Non-fuel growth has stalled just as the strategy needs it to accelerate</h2>
+  <p>ADNOC Distribution's plan to 2030 is to double non-fuel transactions against 2023, triple car washes and double oil changes. In 2025 non-fuel transactions in the UAE grew 9.3%. In the first nine months of 2026 that growth fell to 1.9%, and the share of fuel customers who also buy in the store slipped from 26.6% to 25.7%. Meanwhile the network kept growing fast, mostly in Saudi Arabia, but car care did not grow with it.</p>
+  <div class="kpis">
+    <div class="kpi bad"><div class="v">+1.9%</div><div class="l">UAE non-fuel transactions, 9M 2026 vs 9M 2025 (was +9.3% in 2025)</div></div>
+    <div class="kpi bad"><div class="v">25.7%</div><div class="l">Store conversion, 9M 2026 (26.6% in 2025)</div></div>
+    <div class="kpi"><div class="v">1,081</div><div class="l">Stations, end Sep 2026 (+10.6% a year): 570 UAE, 264 Saudi, 247 Egypt</div></div>
+    <div class="kpi"><div class="v">184 / 157</div><div class="l">UAE car-wash / lube sites. Car care barely exists at the new Saudi stations</div></div>
+  </div>
+  <p class="q">The question: what would it take to grow UAE non-fuel transactions by more than 10% in 2027, and where and how should car care carry that growth?</p>
+  <p class="note">Getting from the 2026 estimate of 55.0 million transactions to 60.5 million means finding about 5.5 million extra transactions in one year.</p>
+</div></section>
+
+<section id="approach" class="band"><div class="wrap">
+  <div class="num">The approach</div>
+  <h2>Six questions, six pieces of work, one chain of logic</h2>
+  <p>Each step answers one question and hands its result to the next. Click a step to jump to its chapter.</p>
+  <div class="chain">
+    <a href="#c1"><div class="n">01</div><div class="t">Where are the cars?</div><div class="p">GCC touchpoint map</div></a>
+    <a href="#c2"><div class="n">02</div><div class="t">Where to add car care, and how?</div><div class="p">Service-gap check</div></a>
+    <a href="#c3"><div class="n">03</div><div class="t">Can today's bays do more?</div><div class="p">Kaizen bay simulator</div></a>
+    <a href="#c4"><div class="n">04</div><div class="t">What does a future site look like?</div><div class="p">Car Care Hub Twin</div></a>
+    <a href="#c5"><div class="n">05</div><div class="t">Does it add up to 10%?</div><div class="p">Monte Carlo simulation</div></a>
+    <a href="#c6"><div class="n">06</div><div class="t">How would we run it?</div><div class="p">Scorecard and risk register</div></a>
+  </div>
+</div></section>
+
+<section id="c1"><div class="wrap chap">
+  <div class="txt">
+    <div class="num">Chapter 1 · Demand</div>
+    <h2>Car-care demand follows the cars, and most of the cars are not where ADNOC's car care is</h2>
+    <p>I mapped the three ADNOC Distribution markets at trade-area level: 32.4 million registered vehicles (UAE 4.65m, Saudi Arabia 16.7m, Egypt 11.1m, all from official counts) against every ADNOC station and car-care site I could verify.</p>
+    <ul class="tight">
+      <li>All 581 UAE fuel sites were read one by one from ADNOC's own station finder, including which ones offer car care.</li>
+      <li>88 of the 264 Saudi stations were located on public maps; the rest are spread by vehicle numbers and marked as estimates.</li>
+      <li>The map has three views: where the cars are, where ADNOC is, and where car care is missing.</li>
+    </ul>
+    <div class="found"><b>What it shows:</b> the UAE is largely served, except Dubai, where ADNOC only arrived in 2018. Saudi Arabia is the gap: Riyadh has about 410,000 vehicles for each ADNOC car-care site, Jeddah about 560,000 and Dammam about 320,000.</div>
+    <div class="btns">
+      <a class="btn p" href="https://abhiscience.github.io/gcc-car-care-touchpoint-model/GCC_Touchpoint_Model.html#map-sec">Open the map</a>
+      <a class="btn s" href="https://github.com/Abhiscience/gcc-car-care-touchpoint-model">Model and data</a>
+    </div>
+  </div>
+  <figure class="shot"><a href="img/1_map_gap.jpg" title="Open full size"><img src="img/1_map_gap.jpg" alt="Map of the UAE, Saudi Arabia and Egypt with bubbles coloured by vehicles per ADNOC car-care site; red bubbles over Riyadh, Jeddah and Dammam" loading="lazy"></a><figcaption>View 3, "Where car care is missing": red means the most cars without ADNOC car care.</figcaption></figure>
+</div></section>
+
+<section id="c2" class="band"><div class="wrap chap flip">
+  <div class="txt">
+    <div class="num">Chapter 2 · Where and how</div>
+    <h2>Retrofit first, everywhere. Owned new-builds only where they pay back</h2>
+    <p>For every area with 400,000+ vehicles I worked out how many oil changes its cars need, how many ADNOC and the quick-lube chains do today, what goes to independent garages, and how much ADNOC could realistically win. Then I tested our 24-month plan (134 car-care additions: 98 retrofits, 36 new-builds) against that demand, with a low and a high case.</p>
+    <ul class="tight">
+      <li><b>Saudi Arabia:</b> ADNOC does under 1% of quick-lube oil changes in Riyadh, Jeddah and Dammam. About AED 252m a year is winnable. But a retrofit pays back in about 2 years and an owned new-build in about 9, so the answer is to retrofit every feasible station, then use leased or partner sites.</li>
+      <li><b>UAE:</b> Dubai justifies its planned new-builds (about 7-year payback, little room to retrofit). Sharjah and Abu Dhabi mainland have retrofit room the plan had not used.</li>
+      <li><b>Egypt:</b> lube is already at about 92% of stations and the ticket is about AED 60; a new-build would take 20+ years to pay back. Drop the 6 planned new-builds and fill the existing bays.</li>
+    </ul>
+    <div class="found"><b>Decision confirmed, with three changes:</b> retrofit-first holds; Saudi new-builds become partner or leased sites; Egypt new-builds are dropped; Sharjah and Abu Dhabi mainland retrofits are added.</div>
+    <div class="btns">
+      <a class="btn p" href="https://abhiscience.github.io/gcc-car-care-touchpoint-model/GCC_Touchpoint_Model.html#service-gap">Open the decision check</a>
+      <a class="btn s" href="https://github.com/Abhiscience/gcc-car-care-touchpoint-model/blob/main/service_gap.csv">Data table</a>
+    </div>
+  </div>
+  <figure class="shot"><a href="img/2_decision.jpg" title="Open full size"><img src="img/2_decision.jpg" alt="Decision table comparing sites supported by demand, retrofit-able stations, best route and the 24-month plan for each high-vehicle area" loading="lazy"></a><figcaption>Decision check: sites the demand supports (low / base / high) against our plan, area by area.</figcaption></figure>
+</div></section>
+
+<section id="c3"><div class="wrap chap">
+  <div class="txt">
+    <div class="num">Chapter 3 · Today's bays</div>
+    <h2>Before building more bays, make the 184 we have faster</h2>
+    <p>Average bay use is under 45%, yet more than one driver in four who arrives at a lube bay leaves without being served, mostly in the evening peak. A discrete-event simulation of one bay, scaled to the network, tests eight Kaizen fixes. Each fix is credited only for the gap ADNOC has not already closed.</p>
+    <ul class="tight">
+      <li>A lube job falls from 27.6 to 20.0 minutes (28% faster): digital check-in, pre-kitted oil and filter, two technicians working in parallel, pay at the bay.</li>
+      <li>That frees about 107,000 bay hours a year and lifts cars served from 12.6 to 18.4 per bay a day.</li>
+      <li>Worth about AED 56m of gross profit a year. A separate commercial view of the same bays (utilisation, add-on attach, retention) finds about AED 68m; the two overlap and should not be added.</li>
+    </ul>
+    <div class="found"><b>What it shows:</b> the fastest money in car care is in the bays ADNOC already owns. The extra jobs come from fewer drivers lost at the peak, not from idle off-peak time.</div>
+    <div class="btns">
+      <a class="btn p" href="https://abhiscience.github.io/car-care-opex-toolkit/simulators/3G_Kaizen_Bay_Simulator.html#baytime">Open the Kaizen bay simulator</a>
+      <a class="btn s" href="https://abhiscience.github.io/car-care-opex-toolkit/simulators/Car_Care_Scenario_Simulator.html">Scenario simulator</a>
+      <a class="btn s" href="https://github.com/Abhiscience/car-care-opex-toolkit">Toolkit code</a>
+    </div>
+  </div>
+  <figure class="shot"><a href="img/3_kaizen.jpg" title="Open full size"><img src="img/3_kaizen.jpg" alt="Bay time table showing minutes per step of a lube job today and with Kaizen, and what the saved time is worth" loading="lazy"></a><figcaption>Bay time table: 27.6 minutes today, 20.0 with Kaizen, step by step.</figcaption></figure>
+</div></section>
+
+<section id="c4" class="band"><div class="wrap chap flip">
+  <div class="txt">
+    <div class="num">Chapter 4 · The future site</div>
+    <h2>At one forecourt, the store brings the transactions and car care brings the revenue</h2>
+    <p>A digital twin of an illustrative ADNOC-style station plays the plan forward one lever at a time: store conversion, wash levers, lube levers and add-on sales. Every car is animated by what it came for, and a station turns red when it cannot keep up.</p>
+    <ul class="tight">
+      <li>In the busy hour, non-fuel transactions rise from 60 to 70 (+16%) and non-fuel revenue from AED 2,545 to 3,214 (+26%).</li>
+      <li>Car care is already 69% of the site's non-fuel revenue and rises to 73%.</li>
+      <li>The next bottleneck is the tunnel wash, at 70% load by month 24.</li>
+    </ul>
+    <div class="found"><b>What it shows:</b> transactions and revenue come from different places. Conversion is how the count grows; car care is where the money is. The site design should plan for the wash tunnel to be the next constraint.</div>
+    <div class="btns">
+      <a class="btn p" href="https://abhiscience.github.io/car-care-hub-twin/Car_Care_Hub_Twin.html">Open the Hub Twin</a>
+      <a class="btn s" href="https://github.com/Abhiscience/car-care-hub-twin">Model and code</a>
+    </div>
+  </div>
+  <figure class="shot"><a href="img/4_hub.jpg" title="Open full size"><img src="img/4_hub.jpg" alt="Animated digital twin of a fuel station with Oasis store, lube bays, tunnel wash and inspection, with today and plan figures" loading="lazy"></a><figcaption>Car Care Hub Twin: press "Play the plan" to switch levers on one at a time.</figcaption></figure>
+</div></section>
+
+<section id="c5"><div class="wrap chap">
+  <div class="txt">
+    <div class="num">Chapter 5 · Does it add up?</div>
+    <h2>More than 10% is reachable, but not with car care alone</h2>
+    <p>Twelve growth levers, each with a low, base and high value and a chance of being delivered, run through 20,000 simulations of 2027.</p>
+    <div class="tablewrap"><table>
+      <thead><tr><th>Scenario</th><th class="n">Median growth</th><th class="n">Chance of &gt;10%</th></tr></thead>
+      <tbody>
+        <tr><td>No new levers</td><td class="n">+2.1%</td><td class="n">0%</td></tr>
+        <tr><td>Car care levers only</td><td class="n">+4.9%</td><td class="n">0%</td></tr>
+        <tr><td>Everything except store conversion recovery</td><td class="n">+8.5%</td><td class="n">11%</td></tr>
+        <tr><td><b>Full programme</b></td><td class="n"><b>+10.7%</b></td><td class="n"><b>65%</b></td></tr>
+      </tbody>
+    </table></div>
+    <div class="found"><b>What it shows:</b> store conversion is the swing factor for the count; getting it back to its 2025 level is worth about 1.4 million transactions. Car care carries the value: one lube job is worth about ten store baskets.</div>
+    <div class="btns">
+      <a class="btn p" href="https://abhiscience.github.io/gcc-car-care-touchpoint-model/GCC_Touchpoint_Model.html#sim">Open the simulation</a>
+      <a class="btn s" href="https://abhiscience.github.io/gcc-car-care-touchpoint-model/GCC_Touchpoint_Model.html#plan">Lever plan with owners</a>
+    </div>
+  </div>
+  <figure class="shot"><a href="img/5_montecarlo.jpg" title="Open full size"><img src="img/5_montecarlo.jpg" alt="Distribution of simulated 2027 growth outcomes and a waterfall of how the levers add up to the 10% target" loading="lazy"></a><figcaption>20,000 runs: the full programme clears 10% in about two runs out of three.</figcaption></figure>
+</div></section>
+
+<section id="c6" class="band"><div class="wrap chap flip">
+  <div class="txt">
+    <div class="num">Chapter 6 · Running it</div>
+    <h2>A plan only works if it is measured every month</h2>
+    <p>The operating toolkit turns the plan into routines a car-care manager can run.</p>
+    <ul class="tight">
+      <li><b>Network scorecard:</b> 14 KPIs against target, a driver tree from bay time to gross profit per site, and a league table that says which sites to visit first.</li>
+      <li><b>Risk register:</b> 15 risks on a 5×5 heat map, with owners and mitigations.</li>
+      <li><b>Mystery-shop programme:</b> site plan, scoring template and analysis, to check the bay times and upsell the models assume.</li>
+      <li><b>Lever plan:</b> owner, KPI, 2027 target, AED value and first 30, 60 and 90 days for each lever.</li>
+    </ul>
+    <div class="found"><b>What it shows:</b> the measures that matter most are drivers lost to the queue, job cycle time, add-on attach and comeback rate. They link the bay floor to the profit line.</div>
+    <div class="btns">
+      <a class="btn p" href="https://abhiscience.github.io/car-care-opex-toolkit/scorecard/car_care_scorecard.html">Open the scorecard</a>
+      <a class="btn s" href="https://github.com/Abhiscience/car-care-opex-toolkit/tree/main/risk">Risk register</a>
+      <a class="btn s" href="https://github.com/Abhiscience/car-care-opex-toolkit/tree/main/mystery_shop">Mystery shop</a>
+    </div>
+  </div>
+  <figure class="shot"><a href="img/6_scorecard.jpg" title="Open full size"><img src="img/6_scorecard.jpg" alt="Car care network scorecard with KPI tiles against target and a monthly comparison" loading="lazy"></a><figcaption>Scorecard on sample data: which KPIs are off target, and which sites to visit first.</figcaption></figure>
+</div></section>
+
+<section id="answer"><div class="wrap">
+  <div class="num">The answer</div>
+  <h2>Five moves, in this order</h2>
+  <p>Put together, the six pieces of work give one recommendation. The order matters: the cheapest, fastest money comes first.</p>
+  <div class="moves">
+    <div class="move"><div><h3>Win back store conversion</h3><p>Return conversion to its 2025 level. It is the biggest swing in the transaction count, worth about 1.4 million transactions.</p></div><a class="ev" href="#c5">Chapter 5 →</a></div>
+    <div class="move"><div><h3>Make today's 184 lube bays faster</h3><p>Run the Kaizen programme: 27.6 to 20 minutes a job, about AED 56m of gross profit a year, with little capital.</p></div><a class="ev" href="#c3">Chapter 3 →</a></div>
+    <div class="move"><div><h3>Retrofit before building</h3><p>Add bays at existing stations first: Dubai, Sharjah and Abu Dhabi mainland in the UAE, and every feasible Saudi station (about 67 in the big cities). Retrofits pay back in about 2 years.</p></div><a class="ev" href="#c2">Chapter 2 →</a></div>
+    <div class="move"><div><h3>Grow Saudi car care with partners, not owned new-builds</h3><p>Saudi Arabia holds most of the winnable demand (about AED 252m a year), but owned new-builds take about 9 years to pay back. Use leased or partner sites, such as quick-lube pods on dealer forecourts. Keep owned new-builds for Dubai.</p></div><a class="ev" href="#c2">Chapter 2 →</a></div>
+    <div class="move"><div><h3>Hold new-builds in Egypt; design new sites around the wash tunnel</h3><p>Egypt's bays are already in place; fill them. In new Hub sites, plan wash capacity first, because it is the next constraint.</p></div><a class="ev" href="#c4">Chapter 4 →</a></div>
+  </div>
+  <p class="q">Result: the full programme gives a median of +10.7% UAE non-fuel transaction growth in 2027, with about a two-in-three chance of beating 10%. Car care alone gets to about +5%, but it brings most of the profit.</p>
+</div></section>
+
+<section id="trust" class="band"><div class="wrap">
+  <div class="num">How far to trust it</div>
+  <h2>Every number is either verified or labelled as an estimate</h2>
+  <div class="tablewrap"><table>
+    <thead><tr><th>Input</th><th>Status</th><th>Source</th></tr></thead>
+    <tbody>
+      <tr><td>UAE stations and car-care sites, one by one</td><td><span class="tag v">Verified</span></td><td>ADNOC Distribution station finder, 9 Dec 2026 (581 fuel sites, 249 with car care)</td></tr>
+      <tr><td>Vehicles: UAE, Saudi Arabia, Egypt totals and main regions</td><td><span class="tag v">Verified</span></td><td>Salik (Q3 2025), GASTAT and CAPMAS (end-2025)</td></tr>
+      <tr><td>Company figures: stations, transactions, conversion, car-care sites</td><td><span class="tag v">Verified</span></td><td>ADNOC Distribution results and MD&amp;A reports to Q3 2026</td></tr>
+      <tr><td>Saudi station locations</td><td><span class="tag e">Partial</span></td><td>88 of 264 located on Google Maps and OpenStreetMap; the rest estimated by vehicle numbers</td></tr>
+      <tr><td>Market prices, service intervals, Petromin throughput</td><td><span class="tag v">Public</span></td><td>Price offers, market guides, Petromin and Frost &amp; Sullivan releases</td></tr>
+      <tr><td>Jobs per ADNOC bay, channel shares, costs, payback</td><td><span class="tag e">Assumption</span></td><td>Stated in each model with low and high cases; to be checked on a site visit</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note">Re-check all figures against ADNOC Distribution's FY 2026 results (due about February 2027) before relying on them.</p>
+</div></section>
+
+<section id="related"><div class="wrap">
+  <div class="num">Related work</div>
+  <h2>The same thinking, applied elsewhere</h2>
+  <div class="related">
+    <div class="card"><h3>Dealer Aftersales Intelligence Copilot</h3><p>The bay-level discipline from Chapter 3, applied inside a car dealer's workshop: finding revenue leakage between demanded and billed repairs, turnaround delays, parts that do not move and customer-score risk from comments.</p><div class="btns"><a class="btn s" href="https://github.com/Abhiscience/dealer-aftersales-intelligence-copilot">Repository</a></div></div>
+    <div class="card"><h3>Dubai Machines: GCC market entry</h3><p>MBA consultancy project (team engagement manager). Recommends testing in Qatar and scaling in Saudi Arabia through partners, with spend released in gated steps: the same partner-led, step-by-step logic as the Saudi car-care recommendation.</p><div class="btns"><a class="btn s" href="https://abhiscience.github.io/dubai-machines-market-entry/6_presentation_and_simulator/Entry_Simulator.html">Entry simulator</a><a class="btn s" href="https://github.com/Abhiscience/dubai-machines-market-entry">Repository</a></div></div>
+    <div class="card"><h3>MOSAIC: Green Miles venture model</h3><p>A ten-year venture model for Dubai's mobility aftersales and green-behaviour economy: carbon rating, predictive aftersales engine and a rewards wallet. Private repository; available on request.</p></div>
+  </div>
+</div></section>
+
+<footer><div class="wrap">
+  <p>Built by Abhinav Sharma. Python models (Monte Carlo, discrete-event simulation, queueing) with interactive HTML front ends, developed with AI-assisted engineering. All inputs are public or stated assumptions; no confidential ADNOC Distribution data was used.</p>
+  <p><a href="https://github.com/Abhiscience">github.com/Abhiscience</a></p>
+</div></footer>
+</body>
+</html>
