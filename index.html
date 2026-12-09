@@ -79,6 +79,18 @@ td.n,th.n{text-align:right;white-space:nowrap}
 .card .btns{margin-top:12px}
 footer{padding:40px 0 60px;font-size:14px;color:var(--mute)}
 .note{font-size:14px;color:var(--mute)}
+.dec{font-size:14px;background:#fff;border:1px solid var(--rule);border-radius:10px}
+.dec{min-width:860px;font-size:15px}
+.dec td{padding:11px 12px}.dec th{padding:11px 12px;font-size:12px;line-height:1.35;white-space:nowrap}
+.dec .cty{display:block;font-size:12.5px;color:var(--mute);margin-top:2px}
+.dec td:first-child{min-width:170px}
+.conf{display:block;font-size:12px;margin-top:4px;color:var(--mute)}
+.conf.ch{color:var(--teal);font-weight:600}
+.pill{display:inline-block;font-size:12px;line-height:1.35;padding:3px 9px;border-radius:10px;border:1px solid}
+.pill.v{color:var(--teal);border-color:var(--teal);background:var(--teal2)}
+.pill.a{color:#8a5a12;border-color:var(--amber);background:var(--amber2)}
+.pill.r{color:var(--claret);border-color:var(--claret);background:var(--claret2)}
+
 .uaeh{font-family:var(--serif);font-weight:normal;font-size:clamp(22px,2.6vw,28px);line-height:1.25;margin:6px 0 16px}
 .uaekpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-bottom:18px}
 .uaekpi div{border:1px solid var(--rule);border-radius:10px;padding:14px 16px}
@@ -254,8 +266,8 @@ footer{padding:40px 0 60px;font-size:14px;color:var(--mute)}
   </div>
 </div></section>
 
-<section id="c2" class="band"><div class="wrap chap flip">
-  <div class="txt">
+<section id="c2" class="band"><div class="wrap">
+  <div class="txt" style="max-width:820px">
     <div class="num">Chapter 2 · Where and how</div>
     <h2>Retrofit first, everywhere. Owned new-builds only where they pay back</h2>
     <p>For every area with 400,000+ vehicles I worked out how many oil changes its cars need, how many ADNOC and the quick-lube chains do today, what goes to independent garages, and how much ADNOC could realistically win. Then I tested our 24-month plan (134 car-care additions: 98 retrofits, 36 new-builds) against that demand, with a low and a high case.</p>
@@ -270,7 +282,15 @@ footer{padding:40px 0 60px;font-size:14px;color:var(--mute)}
       <a class="btn s" href="https://github.com/Abhiscience/gcc-car-care-touchpoint-model/blob/main/service_gap.csv">Data table</a>
     </div>
   </div>
-  <figure class="shot"><a href="img/2_decision.jpg" title="Open full size"><img src="img/2_decision.jpg" alt="Decision table comparing sites supported by demand, retrofit-able stations, best route and the 24-month plan for each high-vehicle area" loading="lazy"></a><figcaption>Decision check: sites the demand supports (low / base / high) against our plan, area by area.</figcaption></figure>
+
+<div class="dectable">
+    <h3 style="margin-top:34px">Decision check: area by area</h3>
+    <div class="tablewrap"><table class="dec">
+      <thead><tr><th>Area</th><th class="n">Winnable<br>AED m / yr</th><th class="n">Sites demand supports<br>low – base – high</th><th>Best route</th><th class="n">Our plan<br>retrofit + new</th><th>Verdict on our plan</th></tr></thead>
+      <tbody><tr><td><b>Riyadh</b><span class='cty'>Saudi Arabia</span></td><td class='n'>119</td><td class='n'>25–<b>108</b>–208</td><td>Retrofit, then partner / leased sites<span class='cty'>Payback 2.1 / 9.1 yrs</span></td><td class='n'>28 + 2</td><td><span class='pill a'>Adjust: keep retrofits, swap 2 owned new-build(s) for leased / partner sites</span><span class='conf cm'>Medium confidence</span></td></tr><tr><td><b>Jeddah / Makkah / Taif</b><span class='cty'>Saudi Arabia</span></td><td class='n'>57</td><td class='n'>0–<b>52</b>–125</td><td>Retrofit, then partner / leased sites<span class='cty'>Payback 2.1 / 9.1 yrs</span></td><td class='n'>13 + 2</td><td><span class='pill a'>Adjust: keep retrofits, swap 2 owned new-build(s) for leased / partner sites</span><span class='conf cm'>Medium confidence</span></td></tr><tr><td><b>Dammam / Khobar / Al Ahsa</b><span class='cty'>Saudi Arabia</span></td><td class='n'>54</td><td class='n'>1–<b>48</b>–105</td><td>Retrofit, then partner / leased sites<span class='cty'>Payback 2.1 / 9.1 yrs</span></td><td class='n'>17 + 2</td><td><span class='pill a'>Adjust: keep retrofits, swap 2 owned new-build(s) for leased / partner sites</span><span class='conf cm'>Medium confidence</span></td></tr><tr><td><b>Dubai Core</b><span class='cty'>UAE</span></td><td class='n'>30</td><td class='n'>7–<b>20</b>–37</td><td>Retrofit, then new-build<span class='cty'>Payback 1.5 / 6.8 yrs</span></td><td class='n'>4 + 3</td><td><span class='pill r'>Room to do more: demand supports 20, plan 7</span><span class='conf ch'>High confidence</span></td></tr><tr><td><b>New Dubai</b><span class='cty'>UAE</span></td><td class='n'>23</td><td class='n'>5–<b>15</b>–28</td><td>Retrofit, then new-build<span class='cty'>Payback 1.5 / 6.8 yrs</span></td><td class='n'>1 + 3</td><td><span class='pill r'>Room to do more: demand supports 15, plan 4</span><span class='conf ch'>High confidence</span></td></tr><tr><td><b>Sharjah</b><span class='cty'>UAE</span></td><td class='n'>12</td><td class='n'>0–<b>8</b>–18</td><td>Retrofit<span class='cty'>Payback 1.5 / 6.8 yrs</span></td><td class='n'>0 + 0</td><td><span class='pill r'>Room to do more: demand supports 8, plan 0</span><span class='conf cm'>Medium confidence</span></td></tr><tr><td><b>Buraidah / Unaizah</b><span class='cty'>Saudi Arabia</span></td><td class='n'>11</td><td class='n'>0–<b>10</b>–24</td><td>Retrofit, then partner / leased sites<span class='cty'>Payback 2.1 / 9.1 yrs</span></td><td class='n'>4 + 2</td><td><span class='pill a'>Adjust: keep retrofits, swap 2 owned new-build(s) for leased / partner sites</span><span class='conf cm'>Medium confidence</span></td></tr><tr><td><b>Dubai East</b><span class='cty'>UAE</span></td><td class='n'>10</td><td class='n'>0–<b>7</b>–14</td><td>Retrofit, then new-build<span class='cty'>Payback 1.5 / 6.8 yrs</span></td><td class='n'>5 + 3</td><td><span class='pill a'>Adjust: demand supports 7, plan has 8</span><span class='conf cl'>Low confidence</span></td></tr><tr><td><b>AD Mainland</b><span class='cty'>UAE</span></td><td class='n'>10</td><td class='n'>1–<b>6</b>–13</td><td>Retrofit<span class='cty'>Payback 1.5 / 6.8 yrs</span></td><td class='n'>0 + 0</td><td><span class='pill r'>Room to do more: demand supports 6, plan 0</span><span class='conf ch'>High confidence</span></td></tr><tr><td><b>Abha / Khamis Mushait</b><span class='cty'>Saudi Arabia</span></td><td class='n'>9</td><td class='n'>0–<b>8</b>–23</td><td>Retrofit, then partner / leased sites<span class='cty'>Payback 2.1 / 9.1 yrs</span></td><td class='n'>2 + 2</td><td><span class='pill a'>Adjust: keep retrofits, swap 2 owned new-build(s) for leased / partner sites</span><span class='conf cm'>Medium confidence</span></td></tr><tr><td><b>Madinah</b><span class='cty'>Saudi Arabia</span></td><td class='n'>3</td><td class='n'>0–<b>2</b>–15</td><td>Retrofit<span class='cty'>Payback 2.1 / 9.1 yrs</span></td><td class='n'>3 + 2</td><td><span class='pill a'>Adjust: keep retrofits, swap 2 owned new-build(s) for leased / partner sites</span><span class='conf cl'>Low confidence</span></td></tr><tr><td><b>All 7 Egypt areas</b><span class='cty'>Cairo, Giza, Delta, Alexandria, Upper Egypt, Suez, Red Sea</span></td><td class='n'>0</td><td class='n'><b>0</b><span class='cty'>high case 3–25</span></td><td>Hold: lift use of existing bays<span class='cty'>Payback 5.1 / 22.8 yrs</span></td><td class='n'>3 + 6</td><td><span class='pill a'>Adjust: drop the 6 new-builds</span><span class='conf cm'>Medium confidence</span></td></tr></tbody>
+    </table></div>
+    <p class="note">Areas with 400,000+ vehicles. Payback shown as retrofit / owned new-build. Low case: demand −20%, quick-lube share −25%, competitor throughput +25%; high case the reverse. High confidence means even the low case supports the plan. Full assumptions in the <a href="https://abhiscience.github.io/gcc-car-care-touchpoint-model/GCC_Touchpoint_Model.html#service-gap">model</a>.</p>
+  </div>
 </div></section>
 
 <section id="c3"><div class="wrap chap">
