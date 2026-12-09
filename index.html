@@ -79,6 +79,19 @@ td.n,th.n{text-align:right;white-space:nowrap}
 .card .btns{margin-top:12px}
 footer{padding:40px 0 60px;font-size:14px;color:var(--mute)}
 .note{font-size:14px;color:var(--mute)}
+.figwide{margin-top:30px}
+.figwide h3{margin-top:0}
+.bayt .ty{font-size:12px;padding:2px 8px;border-radius:10px;border:1px solid}
+.bayt .ty.waste{color:var(--claret);border-color:var(--claret);background:var(--claret2)}
+.bayt .ty.necessary{color:#8a5a12;border-color:var(--amber);background:var(--amber2)}
+.bayt .ty.value-adding{color:var(--teal);border-color:var(--teal);background:var(--teal2)}
+.bayt td.sv{color:var(--teal);font-weight:600}
+.bayt tr.tot td{border-top:2px solid var(--ink);background:var(--band)}
+.minikpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:16px 0 6px}
+.minikpi div{background:#fff;border:1px solid var(--rule);border-radius:10px;padding:12px 14px}
+.minikpi b{display:block;font-family:var(--serif);font-weight:normal;font-size:26px;color:var(--teal)}
+.minikpi span{font-size:14px;color:var(--ink2)}
+
 .dec{font-size:14px;background:#fff;border:1px solid var(--rule);border-radius:10px}
 .dec{min-width:860px;font-size:15px}
 .dec td{padding:11px 12px}.dec th{padding:11px 12px;font-size:12px;line-height:1.35;white-space:nowrap}
@@ -144,8 +157,8 @@ footer{padding:40px 0 60px;font-size:14px;color:var(--mute)}
   </div>
 </div></section>
 
-<section id="c1"><div class="wrap chap">
-  <div class="txt">
+<section id="c1"><div class="wrap">
+  <div class="txt" style="max-width:820px">
     <div class="num">Chapter 1 · Demand</div>
     <h2>Car-care demand follows the cars, and most of the cars are not where ADNOC's car care is</h2>
     <p>I mapped the three ADNOC Distribution markets at trade-area level: 32.4 million registered vehicles (UAE 4.65m, Saudi Arabia 16.7m, Egypt 11.1m, all from official counts) against every ADNOC station and car-care site I could verify.</p>
@@ -160,7 +173,9 @@ footer{padding:40px 0 60px;font-size:14px;color:var(--mute)}
       <a class="btn s" href="https://github.com/Abhiscience/gcc-car-care-touchpoint-model">Model and data</a>
     </div>
   </div>
-  <figure class="shot"><a href="img/1_map_gap.jpg" title="Open full size"><img src="img/1_map_gap.jpg" alt="Map of the UAE, Saudi Arabia and Egypt with bubbles coloured by vehicles per ADNOC car-care site; red bubbles over Riyadh, Jeddah and Dammam" loading="lazy"></a><figcaption>View 3, "Where car care is missing": red means the most cars without ADNOC car care.</figcaption></figure>
+
+
+  <div class="figwide"><figure class="shot" style="margin:0"><a href="img/1_map_gap.jpg" title="Open full size"><img src="img/1_map_gap.jpg" alt="Map of the UAE, Saudi Arabia and Egypt with bubbles coloured by vehicles per ADNOC car-care site; red bubbles over Riyadh, Jeddah and Dammam" loading="lazy"></a><figcaption>View 3, "Where car care is missing": red means the most cars without ADNOC car care.</figcaption></figure></div>
 </div>
 <div class="wrap" id="uae">
   <div class="uae">
@@ -293,8 +308,8 @@ footer{padding:40px 0 60px;font-size:14px;color:var(--mute)}
   </div>
 </div></section>
 
-<section id="c3"><div class="wrap chap">
-  <div class="txt">
+<section id="c3"><div class="wrap">
+  <div class="txt" style="max-width:820px">
     <div class="num">Chapter 3 · Today's bays</div>
     <h2>Before building more bays, make the 184 we have faster</h2>
     <p>Average bay use is under 45%, yet more than one driver in four who arrives at a lube bay leaves without being served, mostly in the evening peak. A discrete-event simulation of one bay, scaled to the network, tests eight Kaizen fixes. Each fix is credited only for the gap ADNOC has not already closed.</p>
@@ -310,11 +325,26 @@ footer{padding:40px 0 60px;font-size:14px;color:var(--mute)}
       <a class="btn s" href="https://github.com/Abhiscience/car-care-opex-toolkit">Toolkit code</a>
     </div>
   </div>
-  <figure class="shot"><a href="img/3_kaizen.jpg" title="Open full size"><img src="img/3_kaizen.jpg" alt="Bay time table showing minutes per step of a lube job today and with Kaizen, and what the saved time is worth" loading="lazy"></a><figcaption>Bay time table: 27.6 minutes today, 20.0 with Kaizen, step by step.</figcaption></figure>
+
+
+  <div class="figwide">
+    <h3>Bay time table: minutes per step of one lube job</h3>
+    <div class="tablewrap"><table class="dec bayt">
+      <thead><tr><th>Step</th><th>Type</th><th class="n">Today</th><th class="n">With Kaizen</th><th class="n">Saved</th><th>Fix that saves it</th></tr></thead>
+      <tbody><tr><td>1. Check-in, key and mileage</td><td><span class='ty w'>Waste</span></td><td class='n'>3.6</td><td class='n'>1.5</td><td class='n sv'>−2.1</td><td>K2 Digital check-in</td></tr><tr><td>2. Drive in, position, lift</td><td><span class='ty n'>Necessary</span></td><td class='n'>3.0</td><td class='n'>3.0</td><td class='n sv'>0</td><td>—</td></tr><tr><td>3. Fetch oil and filter</td><td><span class='ty w'>Waste</span></td><td class='n'>2.4</td><td class='n'>0.5</td><td class='n sv'>−1.9</td><td>K1 5S and pre-kitted oil and filter</td></tr><tr><td>4. Drain and change filter</td><td><span class='ty v'>Value-adding</span></td><td class='n'>8.0</td><td class='n'>8.0</td><td class='n sv'>0</td><td>—</td></tr><tr><td>5. Refill and top-ups</td><td><span class='ty v'>Value-adding</span></td><td class='n'>3.7</td><td class='n'>2.5</td><td class='n sv'>−1.2</td><td>K3 Two technicians in parallel</td></tr><tr><td>6. Inspection and advice</td><td><span class='ty v'>Value-adding</span></td><td class='n'>2.7</td><td class='n'>1.5</td><td class='n sv'>−1.2</td><td>K3 Two technicians in parallel</td></tr><tr><td>7. Final QC and service reset</td><td><span class='ty n'>Necessary</span></td><td class='n'>2.0</td><td class='n'>2.0</td><td class='n sv'>0</td><td>—</td></tr><tr><td>8. Pay and handover</td><td><span class='ty w'>Waste</span></td><td class='n'>2.2</td><td class='n'>1.0</td><td class='n sv'>−1.2</td><td>K4 Pay-at-bay handheld</td></tr><tr class="tot"><td><b>Total per car</b></td><td></td><td class="n"><b>27.6</b></td><td class="n"><b>20.0</b></td><td class="n sv"><b>−7.6 (28%)</b></td><td></td></tr></tbody>
+    </table></div>
+    <div class="minikpi">
+      <div><b>107,000</b><span>bay hours freed a year across 184 bays</span></div>
+      <div><b>12.6 → 18.4</b><span>cars served per bay a day</span></div>
+      <div><b>35 → 48</b><span>maximum jobs per bay in a 16-hour day</span></div>
+      <div><b>AED 56m</b><span>extra gross profit a year</span></div>
+    </div>
+    <p class="note">"Today" already credits what ADNOC has in place from public evidence. From the <a href="https://abhiscience.github.io/car-care-opex-toolkit/simulators/3G_Kaizen_Bay_Simulator.html#baytime">Kaizen bay simulator</a>, all eight fixes ticked.</p>
+  </div>
 </div></section>
 
-<section id="c4" class="band"><div class="wrap chap flip">
-  <div class="txt">
+<section id="c4" class="band"><div class="wrap">
+  <div class="txt" style="max-width:820px">
     <div class="num">Chapter 4 · The future site</div>
     <h2>At one forecourt, the store brings the transactions and car care brings the revenue</h2>
     <p>A digital twin of an illustrative ADNOC-style station plays the plan forward one lever at a time: store conversion, wash levers, lube levers and add-on sales. Every car is animated by what it came for, and a station turns red when it cannot keep up.</p>
@@ -329,11 +359,13 @@ footer{padding:40px 0 60px;font-size:14px;color:var(--mute)}
       <a class="btn s" href="https://github.com/Abhiscience/car-care-hub-twin">Model and code</a>
     </div>
   </div>
-  <figure class="shot"><a href="img/4_hub.jpg" title="Open full size"><img src="img/4_hub.jpg" alt="Animated digital twin of a fuel station with Oasis store, lube bays, tunnel wash and inspection, with today and plan figures" loading="lazy"></a><figcaption>Car Care Hub Twin: press "Play the plan" to switch levers on one at a time.</figcaption></figure>
+
+
+  <div class="figwide"><figure class="shot" style="margin:0"><a href="img/4_hub.jpg" title="Open full size"><img src="img/4_hub.jpg" alt="Animated digital twin of a fuel station with Oasis store, lube bays, tunnel wash and inspection, with today and plan figures" loading="lazy"></a><figcaption>Car Care Hub Twin: press "Play the plan" to switch levers on one at a time.</figcaption></figure></div>
 </div></section>
 
-<section id="c5"><div class="wrap chap">
-  <div class="txt">
+<section id="c5"><div class="wrap">
+  <div class="txt" style="max-width:820px">
     <div class="num">Chapter 5 · Does it add up?</div>
     <h2>More than 10% is reachable, but not with car care alone</h2>
     <p>Twelve growth levers, each with a low, base and high value and a chance of being delivered, run through 20,000 simulations of 2027.</p>
@@ -352,11 +384,13 @@ footer{padding:40px 0 60px;font-size:14px;color:var(--mute)}
       <a class="btn s" href="https://abhiscience.github.io/gcc-car-care-touchpoint-model/GCC_Touchpoint_Model.html#plan">Lever plan with owners</a>
     </div>
   </div>
-  <figure class="shot"><a href="img/5_montecarlo.jpg" title="Open full size"><img src="img/5_montecarlo.jpg" alt="Distribution of simulated 2027 growth outcomes and a waterfall of how the levers add up to the 10% target" loading="lazy"></a><figcaption>20,000 runs: the full programme clears 10% in about two runs out of three.</figcaption></figure>
+
+
+  <div class="figwide"><figure class="shot" style="margin:0"><a href="img/5_montecarlo.jpg" title="Open full size"><img src="img/5_montecarlo.jpg" alt="Distribution of simulated 2027 growth outcomes and a waterfall of how the levers add up to the 10% target" loading="lazy"></a><figcaption>20,000 runs: the full programme clears 10% in about two runs out of three.</figcaption></figure></div>
 </div></section>
 
-<section id="c6" class="band"><div class="wrap chap flip">
-  <div class="txt">
+<section id="c6" class="band"><div class="wrap">
+  <div class="txt" style="max-width:820px">
     <div class="num">Chapter 6 · Running it</div>
     <h2>A plan only works if it is measured every month</h2>
     <p>The operating toolkit turns the plan into routines a car-care manager can run.</p>
@@ -373,7 +407,9 @@ footer{padding:40px 0 60px;font-size:14px;color:var(--mute)}
       <a class="btn s" href="https://github.com/Abhiscience/car-care-opex-toolkit/tree/main/mystery_shop">Mystery shop</a>
     </div>
   </div>
-  <figure class="shot"><a href="img/6_scorecard.jpg" title="Open full size"><img src="img/6_scorecard.jpg" alt="Car care network scorecard with KPI tiles against target and a monthly comparison" loading="lazy"></a><figcaption>Scorecard on sample data: which KPIs are off target, and which sites to visit first.</figcaption></figure>
+
+
+  <div class="figwide"><figure class="shot" style="margin:0"><a href="img/6_scorecard.jpg" title="Open full size"><img src="img/6_scorecard.jpg" alt="Car care network scorecard with KPI tiles against target and a monthly comparison" loading="lazy"></a><figcaption>Scorecard on sample data: which KPIs are off target, and which sites to visit first.</figcaption></figure></div>
 </div></section>
 
 <section id="answer"><div class="wrap">
